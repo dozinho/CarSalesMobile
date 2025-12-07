@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.AdminUsersPage"
+             Title="Admin Users">
+    <ContentPage.Content>
+        <StackLayout Padding="16" Spacing="10">
+            <Entry x:Name="SearchEntry" Placeholder="Search users..." />
+            <StackLayout Orientation="Horizontal" Spacing="8">
+                <Button Text="Search" Clicked="OnSearchClicked" />
+                <Button Text="Refresh" Clicked="OnRefreshClicked" />
+            </StackLayout>
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <StackLayout Orientation="Horizontal" Spacing="4">
+                    <Button Text="Activate" BackgroundColor="#10b981" TextColor="White" Clicked="OnActivateClicked" 
+                            FontSize="12" Padding="8,4" CornerRadius="4" />
+                    <Button Text="Deactivate" BackgroundColor="#ff9800" TextColor="White" Clicked="OnDeactivateClicked" 
+                            FontSize="12" Padding="8,4" CornerRadius="4" />
+                    <Button Text="Delete" BackgroundColor="#f44336" TextColor="White" Clicked="OnDeleteClicked" 
+                            FontSize="12" Padding="8,4" CornerRadius="4" />
+                </StackLayout>
+            </ScrollView>
+
+            <ListView x:Name="UsersListView"
+                      ItemsSource="{Binding Users}"
+                      HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="8" Spacing="4">
+                                <StackLayout Orientation="Horizontal" Spacing="8">
+                                    <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanDelete}" />
+                                    <StackLayout>
+                                        <Label Text="{Binding User.UserName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding User.Email}" FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding StatusText}" FontSize="12" TextColor="Gray" />
+                                        <Label Text="🔒 Protected (Admin)" 
+                                               FontSize="10" 
+                                               TextColor="#f44336" 
+                                               FontAttributes="Italic"
+                                               IsVisible="{Binding IsAdmin}" />
+                                    </StackLayout>
+                                    <Label Text="{Binding User.Role}" HorizontalOptions="EndAndExpand" />
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal" Spacing="4">
+                                    <Button Text="Activate" 
+                                            Clicked="OnUserActivateClicked" 
+                                            CommandParameter="{Binding User.Id}" 
+                                            BackgroundColor="#10b981" 
+                                            TextColor="White"
+                                            FontSize="11"
+                                            Padding="6,3"
+                                            CornerRadius="4"
+                                            IsVisible="{Binding CanActivate}" />
+                                    <Button Text="Deactivate" 
+                                            Clicked="OnUserDeactivateClicked" 
+                                            CommandParameter="{Binding User.Id}" 
+                                            BackgroundColor="#ff9800" 
+                                            TextColor="White"
+                                            FontSize="11"
+                                            Padding="6,3"
+                                            CornerRadius="4"
+                                            IsVisible="{Binding CanDeactivate}" />
+                                </StackLayout>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
+

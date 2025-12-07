@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.EditCarPage"
+             Title="Car">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="16" Spacing="10">
+                <Entry x:Name="MakeEntry" Placeholder="Make" />
+                <Entry x:Name="ModelEntry" Placeholder="Model" />
+                <Entry x:Name="YearEntry" Placeholder="Year" Keyboard="Numeric" />
+                <Entry x:Name="PriceEntry" Placeholder="Price" Keyboard="Numeric" />
+                <Entry x:Name="ColorEntry" Placeholder="Color" />
+                
+                <Label Text="Image" FontSize="14" TextColor="#2d3748" Margin="0,8,0,4" />
+                <StackLayout Orientation="Horizontal" Spacing="8">
+                    <Button Text="📷 Take Photo" 
+                            Clicked="OnTakePhotoClicked"
+                            BackgroundColor="#667eea"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Padding="12,8" />
+                    <Button Text="🖼️ Pick Image" 
+                            Clicked="OnPickImageClicked"
+                            BackgroundColor="#667eea"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Padding="12,8" />
+                </StackLayout>
+                <Label x:Name="ImageUploadStatusLabel" 
+                       Text="" 
+                       FontSize="12" 
+                       IsVisible="False" />
+                <Entry x:Name="ImageEntry" Placeholder="Or enter image filename manually" />
+                <Image x:Name="ImagePreview" 
+                       HeightRequest="150" 
+                       Aspect="AspectFit" 
+                       Margin="0,8"
+                       IsVisible="False" />
+                <Editor x:Name="DescriptionEditor" Placeholder="Description" HeightRequest="80" />
+                <Entry x:Name="MileageEntry" Placeholder="Mileage" />
+                
+                <Label Text="Fuel Type" FontSize="14" TextColor="#2d3748" Margin="0,8,0,4" />
+                <Picker x:Name="FuelPicker" 
+                        Title="Select Fuel Type"
+                        BackgroundColor="White"
+                        TextColor="#2d3748">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Gasoline</x:String>
+                            <x:String>Diesel</x:String>
+                            <x:String>Electric</x:String>
+                            <x:String>Hybrid</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+                
+                <Label Text="Transmission" FontSize="14" TextColor="#2d3748" Margin="0,8,0,4" />
+                <Picker x:Name="TransmissionPicker" 
+                        Title="Select Transmission"
+                        BackgroundColor="White"
+                        TextColor="#2d3748">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Automatic</x:String>
+                            <x:String>Manual</x:String>
+                            <x:String>CVT</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+                <Entry x:Name="SellerPhoneEntry" Placeholder="Seller phone" Keyboard="Telephone" />
+                <Entry x:Name="SellerEmailEntry" Placeholder="Seller email" Keyboard="Email" />
+                <Switch x:Name="IsActiveSwitch" IsToggled="True" />
+                <Label Text="Active" />
+
+                <Button Text="Save" Clicked="OnSaveClicked" BackgroundColor="#2196F3" TextColor="White" />
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+

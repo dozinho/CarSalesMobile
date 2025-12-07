@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.AdminCarsPage"
+             Title="Admin Cars">
+    <ContentPage.Content>
+        <StackLayout Padding="16" Spacing="10">
+            <!-- Car Count Badges -->
+            <StackLayout Orientation="Horizontal" Spacing="8">
+                <Frame Padding="8" BackgroundColor="#667eea" CornerRadius="8">
+                    <Label Text="{Binding TotalCarsCount, StringFormat='Total: {0}'}" TextColor="White" FontAttributes="Bold" />
+                </Frame>
+                <Frame Padding="8" BackgroundColor="#10b981" CornerRadius="8">
+                    <Label Text="{Binding ActiveCarsCount, StringFormat='Active: {0}'}" TextColor="White" FontAttributes="Bold" />
+                </Frame>
+                <Frame Padding="8" BackgroundColor="#6c757d" CornerRadius="8">
+                    <Label Text="{Binding InactiveCarsCount, StringFormat='Inactive: {0}'}" TextColor="White" FontAttributes="Bold" />
+                </Frame>
+            </StackLayout>
+            
+            <StackLayout Orientation="Horizontal" Spacing="8">
+                <Button Text="Refresh" Clicked="OnRefreshClicked" />
+                <Button Text="Restore" BackgroundColor="#10b981" TextColor="White" Clicked="OnBulkRestoreClicked" />
+                <Button Text="Soft Delete" BackgroundColor="#ff9800" TextColor="White" Clicked="OnBulkSoftDeleteClicked" />
+                <Button Text="Hard Delete" BackgroundColor="#f44336" TextColor="White" Clicked="OnBulkHardDeleteClicked" />
+            </StackLayout>
+            <ListView x:Name="CarsListView"
+                      ItemsSource="{Binding Cars}"
+                      HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="8" Spacing="4">
+                                <StackLayout Orientation="Horizontal" Spacing="8">
+                                    <CheckBox IsChecked="{Binding IsSelected}" />
+                                    <Label Text="{Binding Car.FullName}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Car.FormattedPrice}" TextColor="Green" HorizontalOptions="EndAndExpand" />
+                                </StackLayout>
+                                <Label Text="{Binding Car.IsActive, StringFormat='Status: {0}'}" />
+                                <StackLayout Orientation="Horizontal" Spacing="8">
+                                    <Button Text="Edit" Clicked="OnEditClicked" CommandParameter="{Binding Car.Id}" />
+                                    <Button Text="Restore" 
+                                            Clicked="OnRestoreClicked" 
+                                            CommandParameter="{Binding Car.Id}" 
+                                            BackgroundColor="#10b981" 
+                                            TextColor="White" />
+                                    <Button Text="Soft Delete" 
+                                            Clicked="OnSoftDeleteClicked" 
+                                            CommandParameter="{Binding Car.Id}" 
+                                            BackgroundColor="#ff9800" 
+                                            TextColor="White" />
+                                    <Button Text="Hard Delete" Clicked="OnHardDeleteClicked" CommandParameter="{Binding Car.Id}" BackgroundColor="#f44336" TextColor="White" />
+                                </StackLayout>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
+

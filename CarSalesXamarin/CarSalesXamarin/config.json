@@ -1,0 +1,16 @@
+{
+  "MySql": {
+    "Server": "10.0.2.2",
+    "Database": "car_sales_unified_db",
+    "User": "cars_unified",
+    "Password": "CarsUnified@2024!",
+    "Port": 3306,
+    "SslMode": "Preferred",
+    "AllowPublicKeyRetrieval": true
+  },
+  "Images": {
+    "BaseUrl": "http://10.0.2.2:5000/",
+    "UseRemote": false
+  }
+}
+

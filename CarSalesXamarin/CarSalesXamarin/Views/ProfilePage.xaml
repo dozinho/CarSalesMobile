@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.ProfilePage"
+             Title="Profile">
+    <ContentPage.Content>
+        <StackLayout Padding="24" Spacing="12">
+            <Label Text="Profile" FontSize="28" FontAttributes="Bold" />
+            <Label Text="{Binding DisplayName}" FontSize="20" />
+            <Label Text="{Binding Email}" FontSize="16" TextColor="Gray" />
+            <Label Text="{Binding RoleDisplay}" FontSize="16" />
+            <Label Text="{Binding CreatedAt}" FontSize="14" TextColor="Gray" />
+
+            <Button Text="Log out" Clicked="OnLogoutClicked" BackgroundColor="#f44336" TextColor="White" />
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
+
+
+
+
+
+

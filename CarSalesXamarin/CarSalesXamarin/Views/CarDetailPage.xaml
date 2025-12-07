@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.CarDetailPage"
+             Title="Car Details">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="16" Spacing="12">
+                <Label Text="{Binding Car.FullName}"
+                       FontSize="26"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding Car.FormattedPrice}"
+                       FontSize="22"
+                       TextColor="Green" />
+                <Image Source="{Binding Car.ImageUrl}" HeightRequest="220" Aspect="AspectFill" />
+
+                <Frame Padding="12" CornerRadius="6" BorderColor="#e0e0e0">
+                    <StackLayout Spacing="6">
+                        <Label Text="{Binding Car.Description}" />
+                        <Label Text="Specifications" FontAttributes="Bold" />
+                        <Label Text="{Binding Car.Year, StringFormat='Year: {0}'}" />
+                        <Label Text="{Binding Car.Color, StringFormat='Color: {0}'}" />
+                        <Label Text="{Binding Car.Mileage, StringFormat='Mileage: {0}'}" />
+                        <Label Text="{Binding Car.FuelType, StringFormat='Fuel: {0}'}" />
+                        <Label Text="{Binding Car.Transmission, StringFormat='Transmission: {0}'}" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame Padding="12" CornerRadius="6" BorderColor="#e0e0e0">
+                    <StackLayout Spacing="6">
+                        <Label Text="Contact Seller" FontAttributes="Bold" />
+                        <Button Text="{Binding Car.SellerPhone, StringFormat='Call {0}'}"
+                                IsVisible="{Binding HasPhone}"
+                                Clicked="OnCallSeller" />
+                        <Button Text="{Binding Car.SellerEmail, StringFormat='Email {0}'}"
+                                IsVisible="{Binding HasEmail}"
+                                Clicked="OnEmailSeller" />
+                    </StackLayout>
+                </Frame>
+
+                <StackLayout Orientation="Horizontal"
+                             Spacing="10"
+                             IsVisible="{Binding IsAdmin}">
+                    <Button Text="Edit" Clicked="OnEditClicked" HorizontalOptions="FillAndExpand" />
+                    <Button Text="Delete" Clicked="OnDeleteClicked" BackgroundColor="#f44336" TextColor="White" HorizontalOptions="FillAndExpand" />
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+

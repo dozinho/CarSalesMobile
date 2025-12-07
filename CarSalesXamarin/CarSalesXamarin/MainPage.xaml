@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.MainPage"
+             Title="Car Listings"
+             BackgroundColor="#F5F7FA">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Profile" Clicked="OnProfileClicked" />
+        <ToolbarItem Text="Logout" Clicked="OnLogoutClicked" />
+    </ContentPage.ToolbarItems>
+
+    <StackLayout Padding="16" Spacing="16">
+        <!-- Search Bar -->
+        <Frame Padding="0" HasShadow="True" CornerRadius="12" BackgroundColor="White" BorderColor="Transparent">
+            <SearchBar x:Name="SearchBar"
+                       Placeholder="Search by make, model, or year"
+                       SearchButtonPressed="OnSearchClicked"
+                       TextChanged="OnSearchTextChanged"
+                       BackgroundColor="Transparent"
+                       CancelButtonColor="#667eea" />
+        </Frame>
+
+        <!-- Filters -->
+        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+            <StackLayout Orientation="Horizontal" Spacing="8" Padding="0,4">
+                <Button Text="All" Clicked="OnFilterClicked" ClassId="All" 
+                        BackgroundColor="#667eea" TextColor="White" CornerRadius="20" 
+                        Padding="16,8" FontSize="14" />
+                <Button Text="Under $30K" Clicked="OnFilterClicked" ClassId="Under $30K" 
+                        BackgroundColor="White" TextColor="#667eea" CornerRadius="20" 
+                        Padding="16,8" FontSize="14" />
+                <Button Text="2022+" Clicked="OnFilterClicked" ClassId="2022+" 
+                        BackgroundColor="White" TextColor="#667eea" CornerRadius="20" 
+                        Padding="16,8" FontSize="14" />
+                <Button Text="Luxury" Clicked="OnFilterClicked" ClassId="Luxury" 
+                        BackgroundColor="White" TextColor="#667eea" CornerRadius="20" 
+                        Padding="16,8" FontSize="14" />
+                <Button Text="Electric" Clicked="OnFilterClicked" ClassId="Electric" 
+                        BackgroundColor="White" TextColor="#667eea" CornerRadius="20" 
+                        Padding="16,8" FontSize="14" />
+                <Button Text="Gasoline" Clicked="OnFilterClicked" ClassId="Gasoline" 
+                        BackgroundColor="White" TextColor="#667eea" CornerRadius="20" 
+                        Padding="16,8" FontSize="14" />
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Add Car Button (Admin Only) -->
+        <Button x:Name="AddCarButton"
+                Text="➕ Add New Car"
+                Clicked="OnAddCarClicked"
+                BackgroundColor="#667eea"
+                TextColor="White"
+                CornerRadius="12"
+                Padding="16"
+                FontSize="16"
+                FontAttributes="Bold"
+                IsVisible="False" />
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#667eea"
+                           HeightRequest="50" />
+
+        <!-- Empty State -->
+        <StackLayout IsVisible="{Binding IsEmpty}" 
+                     VerticalOptions="CenterAndExpand"
+                     Spacing="16"
+                     Padding="40">
+            <Label Text="🚗" FontSize="64" HorizontalOptions="Center" />
+            <Label Text="No cars found" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="#2d3748"
+                   HorizontalOptions="Center" />
+            <Label Text="Try adjusting your search or filters" 
+                   FontSize="16" 
+                   TextColor="#718096"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+        </StackLayout>
+
+        <!-- Car List -->
+        <CollectionView ItemsSource="{Binding Cars}"
+                        SelectionMode="Single"
+                        IsVisible="{Binding HasCars}"
+                        SelectionChanged="OnCarSelected"
+                        BackgroundColor="Transparent">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="0" 
+                           Margin="0,0,0,16" 
+                           HasShadow="True" 
+                           CornerRadius="16" 
+                           BorderColor="Transparent"
+                           BackgroundColor="White">
+                        <Grid Padding="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="180" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Car Image -->
+                            <Image Source="{Binding ImageUrl}" 
+                                   Grid.Row="0"
+                                   Aspect="AspectFill"
+                                   BackgroundColor="#e2e8f0" />
+                            
+                            <!-- Car Info -->
+                            <StackLayout Grid.Row="1" Padding="16" Spacing="8">
+                                <Label Text="{Binding DisplayName}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#2d3748" />
+                                <Label Text="{Binding FormattedPrice}" 
+                                       FontSize="18" 
+                                       TextColor="#10b981" 
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding Year, StringFormat='Year: {0}'}" 
+                                       FontSize="14" 
+                                       TextColor="#718096" />
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+
+</ContentPage>

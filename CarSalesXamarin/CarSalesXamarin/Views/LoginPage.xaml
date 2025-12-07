@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.LoginPage"
+             Title="Sign In"
+             BackgroundColor="#F5F7FA">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="24" Spacing="24" VerticalOptions="CenterAndExpand">
+                <!-- Header -->
+                <StackLayout Spacing="8" Margin="0,40,0,20">
+                    <Label Text="🚗" FontSize="64" HorizontalOptions="Center" />
+                    <Label Text="Welcome Back" 
+                           FontSize="32" 
+                           FontAttributes="Bold" 
+                           TextColor="#2d3748"
+                           HorizontalOptions="Center" />
+                    <Label Text="Sign in to manage cars and stay in sync"
+                           FontSize="16" 
+                           TextColor="#718096"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </StackLayout>
+
+                <!-- Login Form -->
+                <Frame Padding="20" 
+                       HasShadow="True" 
+                       CornerRadius="16" 
+                       BackgroundColor="White" 
+                       BorderColor="Transparent"
+                       Margin="0,0,0,16">
+                    <StackLayout Spacing="20">
+                        <Frame Padding="12" 
+                               HasShadow="False" 
+                               CornerRadius="12" 
+                               BackgroundColor="#f7fafc" 
+                               BorderColor="#e2e8f0">
+                            <Entry x:Name="IdentifierEntry"
+                                   Placeholder="Username or email"
+                                   Keyboard="Email"
+                                   ReturnType="Next"
+                                   BackgroundColor="Transparent"
+                                   PlaceholderColor="#a0aec0" />
+                        </Frame>
+
+                        <Frame Padding="12" 
+                               HasShadow="False" 
+                               CornerRadius="12" 
+                               BackgroundColor="#f7fafc" 
+                               BorderColor="#e2e8f0">
+                            <Entry x:Name="PasswordEntry"
+                                   Placeholder="Password"
+                                   IsPassword="True"
+                                   ReturnType="Done"
+                                   BackgroundColor="Transparent"
+                                   PlaceholderColor="#a0aec0" />
+                        </Frame>
+
+                        <Button Text="Log In"
+                                Clicked="OnLoginClicked"
+                                IsEnabled="{Binding IsNotBusy}"
+                                BackgroundColor="#667eea"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Padding="16"
+                                FontSize="16"
+                                FontAttributes="Bold" />
+
+                        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                           IsVisible="{Binding IsBusy}"
+                                           Color="#667eea"
+                                           HeightRequest="30" />
+
+                        <Label Text="{Binding StatusMessage}"
+                               TextColor="#f5576c"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Additional Actions -->
+                <StackLayout Spacing="12">
+                    <Button Text="Create Account"
+                            Clicked="OnRegisterClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="#667eea"
+                            FontSize="16" />
+                    
+                    <Button Text="Forgot Password?"
+                            Clicked="OnForgotPasswordClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="#718096"
+                            FontSize="14" />
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+

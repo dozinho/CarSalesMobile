@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CarSalesXamarin.Views.RegisterPage"
+             Title="Register">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="24" Spacing="14">
+                <Label Text="Create an account" FontSize="28" FontAttributes="Bold" />
+
+                <Entry x:Name="UsernameEntry"
+                       Placeholder="Username" />
+                <Entry x:Name="EmailEntry"
+                       Placeholder="Email"
+                       Keyboard="Email" />
+                <Entry x:Name="DisplayNameEntry"
+                       Placeholder="Display name (optional)" />
+                <Entry x:Name="PasswordEntry"
+                       Placeholder="Password"
+                       IsPassword="True" />
+                <Entry x:Name="ConfirmPasswordEntry"
+                       Placeholder="Confirm password"
+                       IsPassword="True" />
+
+                <Button Text="Register"
+                        Clicked="OnRegisterClicked"
+                        IsEnabled="{Binding IsNotBusy}" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="#2196F3" />
+
+                <Label Text="{Binding StatusMessage}"
+                       TextColor="Crimson"
+                       FontSize="14" />
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+
+
+
+
+
+
